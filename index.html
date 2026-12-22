@@ -3,714 +3,378 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Apna Restaurant, Muzaffarpur | Royal Dining & Online Order</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<title>Apna Restaurant | Muzaffarpur - Royal Showcase & Order</title>
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com" rel="stylesheet">
 <style>
 :root {
-  --bg: #09090c;
-  --card: #131318;
-  --card-hover: #1a1a22;
-  --txt: #f6f6f8;
-  --muted: #a1a1aa;
+  --bg-dark: #0b0b0e;
+  --card-dark: #14141a;
   --gold: #d4af37;
-  --gold-light: #f5e6ad;
-  --gold-dark: #9e7b12;
-  --border: rgba(212, 175, 55, 0.25);
+  --txt: #ffffff;
   --leaf: #25d366;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
-  background: var(--bg);
+  background: var(--bg-dark);
   color: var(--txt);
   font-family: 'Poppins', sans-serif;
-  padding-bottom: 100px;
-  line-height: 1.5;
   overflow-x: hidden;
+  padding-bottom: 90px;
 }
-h1, h2, h3 { font-family: 'Playfair Display', serif; }
 
-/* Animated Luxury Hero Banner */
-.hero {
+/* ===== CRAVE-STYLE FULLSCREEN INTERACTIVE SHOWCASE ===== */
+.showcase {
   position: relative;
-  height: 360px;
+  min-height: 92vh;
+  width: 100%;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 20px 24px;
+  transition: background 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  background: radial-gradient(circle at 60% 45%, #d9381e 0%, #6e1409 100%);
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Top Navbar inside Showcase */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 20;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+.brand {
+  font-family: 'Anton', sans-serif;
+  font-size: 26px;
+  letter-spacing: 1.5px;
+  color: #fff;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.brand span {
+  background: #fff;
+  color: #111;
+  font-family: 'Poppins', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+.nav-links {
+  display: flex;
+  gap: 10px;
+}
+.nav-btn {
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.25);
+  padding: 7px 15px;
+  border-radius: 25px;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.nav-btn:hover { background: #fff; color: #111; }
+
+/* Center Stage with Giant Background Typography */
+.stage-center {
+  position: relative;
+  max-width: 1180px;
+  width: 100%;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 20px;
+  z-index: 10;
+  padding: 20px 0;
+}
+@media(min-width: 850px) {
+  .stage-center { grid-template-columns: 1fr 1.2fr 0.7fr; }
+}
+
+.giant-word {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(95px, 21vw, 250px);
+  line-height: 0.85;
+  color: rgba(255, 255, 255, 0.14);
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 1;
+  transition: all 0.6s ease;
+}
+
+/* Left Info Column */
+.slide-info { z-index: 5; text-align: left; }
+.slide-tag {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  background: rgba(0,0,0,0.3);
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+.slide-headline {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(38px, 5vw, 62px);
+  line-height: 0.98;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  text-shadow: 0 6px 20px rgba(0,0,0,0.35);
+}
+.slide-desc {
+  font-size: 13.5px;
+  color: rgba(255,255,255,0.88);
+  max-width: 340px;
+  margin-bottom: 18px;
+}
+
+/* Center Floating Dish Model */
+.dish-hero-wrap {
+  position: relative;
+  display: flex;
   justify-content: center;
   align-items: center;
-  text-align: center;
-  padding: 20px;
-  overflow: hidden;
-  border-bottom: 1px solid var(--border);
+  height: 310px;
+  z-index: 6;
 }
-.hero-bg {
+.main-dish-img {
+  width: 280px;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 28px 55px rgba(0,0,0,0.65), 0 0 0 8px rgba(255,255,255,0.12);
+  animation: popInDish 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, hoverFloat 4s ease-in-out infinite 0.65s;
+  transition: transform 0.2s ease-out;
+}
+@media(min-width: 850px) {
+  .main-dish-img { width: 340px; height: 340px; }
+}
+@keyframes popInDish {
+  0% { opacity: 0; transform: scale(0.45) rotate(-25deg) translateY(40px); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg) translateY(0); }
+}
+@keyframes hoverFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(3deg); }
+}
+
+/* Floating Ingredients around Dish */
+.floater {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, rgba(9,9,12,0.55) 0%, rgba(9,9,12,0.85) 70%, #09090c 100%),
-              url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1400&q=85') center/cover no-repeat;
-  animation: kenBurns 18s ease-in-out infinite alternate;
-  z-index: 0;
+  font-size: 34px;
+  filter: drop-shadow(0 10px 14px rgba(0,0,0,0.5));
+  pointer-events: none;
+  animation: orbitFloat 3.5s ease-in-out infinite alternate;
+  z-index: 8;
 }
-@keyframes kenBurns {
-  0% { transform: scale(1); }
-  100% { transform: scale(1.12); }
-}
-.hero-content {
-  position: relative;
-  z-index: 1;
-  max-width: 650px;
-  animation: fadeUp 0.9s ease-out;
-}
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(22px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.royal-badge {
-  display: inline-block;
-  border: 1px solid var(--gold);
-  color: var(--gold-light);
-  padding: 5px 16px;
-  font-size: 11px;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  border-radius: 30px;
-  margin-bottom: 14px;
-  background: rgba(19,19,24,0.75);
-  backdrop-filter: blur(6px);
-  box-shadow: 0 0 18px rgba(212,175,55,0.2);
-}
-h1 {
-  font-size: 44px;
-  line-height: 1.1;
-  background: linear-gradient(to right, #d4af37, #fff1b8, #d4af37);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: shineText 4s linear infinite;
-  font-weight: 800;
-  margin-bottom: 8px;
-}
-@keyframes shineText {
-  to { background-position: 200% center; }
-}
-.sub-loc { color: var(--gold-light); font-size: 14px; margin-bottom: 10px; font-weight: 500; }
-.sub-desc { color: #d4d4d8; font-size: 13.5px; max-width: 500px; margin: 0 auto 20px; }
-
-.hero-cta {
-  display: inline-block;
-  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-  color: #09090c;
-  font-weight: 700;
-  padding: 11px 28px;
-  border-radius: 30px;
-  text-decoration: none;
-  font-size: 14px;
-  box-shadow: 0 6px 22px rgba(212,175,55,0.35);
-  transition: transform 0.25s, box-shadow 0.25s;
-}
-.hero-cta:hover {
-  transform: translateY(-2px) scale(1.03);
-  box-shadow: 0 10px 28px rgba(212,175,55,0.5);
+.f1 { top: 8%; left: 12%; animation-delay: 0s; }
+.f2 { top: 12%; right: 12%; animation-delay: 0.7s; font-size: 38px; }
+.f3 { bottom: 10%; left: 15%; animation-delay: 1.2s; font-size: 30px; }
+.f4 { bottom: 12%; right: 14%; animation-delay: 0.4s; font-size: 36px; }
+@keyframes orbitFloat {
+  0% { transform: translateY(0px) rotate(-10deg) scale(1); }
+  100% { transform: translateY(-16px) rotate(14deg) scale(1.12); }
 }
 
-main { max-width: 1020px; margin: auto; padding: 24px 16px; }
-h2 { color: var(--gold); font-size: 28px; margin: 20px 0 14px; }
-
-/* Search Bar */
-.search-wrap {
-  position: relative;
-  margin-bottom: 16px;
-}
-.search-wrap input {
-  width: 100%;
-  padding: 12px 16px 12px 42px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: var(--card);
-  color: var(--txt);
-  font-size: 14px;
-  transition: border-color 0.25s, box-shadow 0.25s;
-}
-.search-wrap input:focus {
-  outline: none;
-  border-color: var(--gold);
-  box-shadow: 0 0 15px rgba(212,175,55,0.18);
-}
-.search-icon {
-  position: absolute;
-  left: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--gold);
-  font-size: 16px;
-}
-
-/* Category Tabs */
-.tabs {
-  display: flex;
-  gap: 9px;
-  overflow-x: auto;
-  padding-bottom: 12px;
-  margin-bottom: 22px;
-  scrollbar-width: none;
-}
-.tabs::-webkit-scrollbar { display: none; }
-.tab {
-  background: var(--card);
-  color: var(--muted);
-  border: 1px solid var(--border);
-  padding: 9px 18px;
-  border-radius: 30px;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all 0.25s ease;
-}
-.tab.active, .tab:hover {
-  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-  color: #09090c;
-  font-weight: 600;
-  border-color: var(--gold);
-  box-shadow: 0 4px 14px rgba(212,175,55,0.3);
-}
-
-/* Realistic Photo Menu Cards */
-#menu {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 22px;
-}
-.card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  overflow: hidden;
+/* Right Price & Order Action */
+.slide-price-box {
+  z-index: 5;
   display: flex;
   flex-direction: column;
-  opacity: 0;
-  transform: translateY(20px);
-  animation: cardAppear 0.5s ease forwards;
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  align-items: flex-start;
+  gap: 12px;
 }
-@keyframes cardAppear {
-  to { opacity: 1; transform: translateY(0); }
+@media(min-width: 850px) {
+  .slide-price-box { align-items: flex-end; text-align: right; }
 }
-.card:hover {
-  transform: translateY(-6px);
-  border-color: var(--gold);
-  box-shadow: 0 14px 32px rgba(0,0,0,0.75), 0 0 15px rgba(212,175,55,0.15);
-  background: var(--card-hover);
+.big-price {
+  font-family: 'Anton', sans-serif;
+  font-size: 52px;
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 5px 15px rgba(0,0,0,0.4);
 }
-.card-img {
-  position: relative;
-  height: 205px;
+.order-now-pill {
+  background: #fff;
+  color: #111;
+  border: none;
+  padding: 13px 26px;
+  border-radius: 35px;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+  transition: transform 0.2s;
+}
+.order-now-pill:hover { transform: scale(1.06); }
+
+/* Bottom Slider Controls & Thumbnails */
+.showcase-footer {
+  max-width: 1180px;
   width: 100%;
-  overflow: hidden;
-  background: #1c1c24;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  z-index: 20;
 }
-.card-img img {
+.slide-counter {
+  font-family: 'Anton', sans-serif;
+  font-size: 22px;
+  letter-spacing: 2px;
+}
+.thumb-strip {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.thumb-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.35);
+  overflow: hidden;
+  cursor: pointer;
+  transition: 0.25s;
+  background: rgba(0,0,0,0.3);
+  padding: 2px;
+}
+.thumb-btn img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  border-radius: 50%;
 }
-.card:hover .card-img img {
-  transform: scale(1.09);
+.thumb-btn.active {
+  transform: scale(1.18);
+  border-color: #fff;
+  box-shadow: 0 0 18px rgba(255,255,255,0.6);
 }
-.card-img::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(19,19,24,0.85) 0%, transparent 45%);
-  pointer-events: none;
-}
-.diet-tag {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  z-index: 2;
-  background: rgba(9,9,12,0.82);
-  backdrop-filter: blur(4px);
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  border: 1px solid rgba(255,255,255,0.15);
-}
-.dot { width: 8px; height: 8px; border-radius: 50%; }
-.veg { background: #22c55e; box-shadow: 0 0 6px #22c55e; }
-.nonveg { background: #ef4444; box-shadow: 0 0 6px #ef4444; }
-
-.rating-badge {
-  position: absolute;
-  bottom: 10px;
-  right: 12px;
-  z-index: 2;
-  background: rgba(9,9,12,0.85);
-  color: var(--gold-light);
-  padding: 3px 9px;
-  border-radius: 20px;
-  font-size: 11.5px;
-  font-weight: 600;
-  border: 1px solid var(--border);
-}
-
-.card-body {
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  flex: 1;
-}
-.cat-name {
-  font-size: 11px;
-  color: var(--gold);
-  text-transform: uppercase;
-  letter-spacing: 1.2px;
-  font-weight: 600;
-}
-.dish-name {
-  font-family: 'Playfair Display', serif;
-  font-size: 21px;
-  font-weight: 700;
-  color: var(--txt);
-  margin: 3px 0 6px;
-}
-.dish-desc {
-  font-size: 12.5px;
-  color: var(--muted);
-  margin-bottom: 15px;
-}
-.card-foot {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 12px;
-  border-top: 1px solid rgba(255,255,255,0.07);
-}
-.price {
-  font-size: 19px;
-  font-weight: 700;
-  color: var(--gold-light);
-}
-
-button, .btn {
-  font-family: inherit;
-  font-weight: 600;
-  font-size: 14px;
-  border: 1px solid var(--gold);
-  border-radius: 8px;
-  padding: 8px 18px;
-  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-  color: #09090c;
-  text-decoration: none;
-  display: inline-block;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-button:active { transform: scale(0.94); }
-
-.btn-add {
-  background: rgba(212,175,55,0.14);
-  color: var(--gold);
-  border: 1px solid var(--gold);
-}
-.btn-add:hover {
-  background: var(--gold);
-  color: #09090c;
-  box-shadow: 0 4px 15px rgba(212,175,55,0.3);
-}
-
-/* Cart & Admin Panels */
-#cart, #admin {
-  background: var(--card);
-  border: 1px solid var(--gold);
-  padding: 22px;
-  border-radius: 18px;
-  margin-top: 38px;
-  box-shadow: 0 12px 35px rgba(0,0,0,0.7);
-}
-.cart-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px 0;
-  border-bottom: 1px dashed rgba(212,175,55,0.25);
-  animation: fadeUp 0.3s ease;
-}
-.qty-box { display: flex; align-items: center; gap: 10px; }
-.qty-btn { padding: 4px 12px; border-radius: 6px; font-size: 15px; }
-
-input, select {
-  width: 100%;
-  padding: 12px 14px;
-  margin: 6px 0 12px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: #09090c;
-  color: var(--txt);
-  font-family: inherit;
-  font-size: 14px;
-}
-input:focus, select:focus { outline: none; border-color: var(--gold); }
-
-#send {
-  width: 100%;
-  background: var(--leaf);
-  border-color: var(--leaf);
+.arrow-group { display: flex; gap: 8px; }
+.arrow-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.4);
+  background: rgba(0,0,0,0.3);
   color: #fff;
-  padding: 14px;
-  font-size: 16px;
-  border-radius: 10px;
-  margin-top: 8px;
-  box-shadow: 0 6px 20px rgba(37,211,102,0.25);
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.2s;
 }
-#send:hover { background: #20bd5a; }
+.arrow-btn:hover { background: #fff; color: #111; }
 
-/* Floating Bottom Cart Bar */
-#bar {
-  position: fixed;
-  bottom: 16px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 92%;
-  max-width: 560px;
-  padding: 11px 20px;
-  background: rgba(22, 22, 29, 0.92);
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--gold);
-  border-radius: 50px;
+/* ===== PROMO BANNERS (LIKE CRAVE) ===== */
+.promo-grid {
+  max-width: 1140px;
+  margin: 35px auto;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 18px;
+}
+.promo-card {
+  border-radius: 20px;
+  padding: 24px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.9);
-  z-index: 99;
-  transition: transform 0.25s ease;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.5);
 }
-.bump { transform: translateX(-50%) scale(1.04) !important; }
+.promo-yellow { background: linear-gradient(135deg, #f59e0b, #d97706); color: #111; }
+.promo-red { background: linear-gradient(135deg, #dc2626, #991b1b); color: #fff; }
+.promo-card h3 { font-family: 'Anton', sans-serif; font-size: 30px; line-height: 1.05; text-transform: uppercase; margin-bottom: 6px; }
+.promo-card img { width: 115px; height: 115px; object-fit: cover; border-radius: 50%; border: 3px solid rgba(255,255,255,0.4); }
 
-/* Toast Notification */
-#toast {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-  color: #09090c;
-  font-weight: 600;
-  padding: 10px 18px;
-  border-radius: 30px;
+/* ===== FULL MENU & IN-WEBSITE CHECKOUT ===== */
+.section-wrap { max-width: 1140px; margin: 0 auto; padding: 20px 16px; }
+.sec-heading {
+  font-family: 'Anton', sans-serif;
+  font-size: 36px;
+  letter-spacing: 1px;
+  color: var(--gold);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+.tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; margin-bottom: 20px; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  background: var(--card-dark);
+  color: #aaa;
+  border: 1px solid rgba(212,175,55,0.25);
+  padding: 8px 18px;
+  border-radius: 25px;
   font-size: 13px;
-  box-shadow: 0 8px 25px rgba(0,0,0,0.6);
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(-15px);
-  transition: all 0.3s ease;
-  z-index: 999;
+  cursor: pointer;
+  white-space: nowrap;
 }
-#toast.show { opacity: 1; transform: translateY(0); }
+.tab.active { background: var(--gold); color: #0b0b0e; font-weight: 700; }
 
-#qr-box {
-  background: #fff;
-  padding: 14px;
-  width: 210px;
-  margin: 12px auto;
-  border-radius: 12px;
-  border: 3px solid var(--gold);
-  text-align: center;
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 20px;
 }
-#qr-canvas { display: block; margin: 0 auto; }
-</style>
-</head>
-<body>
-
-<div id="toast">Added to Cart!</div>
-
-<div class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-content">
-    <span class="royal-badge">Royal Fine Dining & Delivery</span>
-    <h1>Apna Restaurant</h1>
-    <p class="sub-loc">Icon Plaza ke bagal mein, Muzaffarpur</p>
-    <p class="sub-desc">Shahi swaad, asli masale aur royal mehman-nawazi. Apni pasandida dish chunein aur seedhe table ya ghar par mangwayein.</p>
-    <a href="#menu-area" class="hero-cta">Explore Royal Menu</a>
-  </div>
-</div>
-
-<main id="menu-area">
-  <h2>Our Royal Menu</h2>
-
-  <div class="search-wrap">
-    <span class="search-icon">&#128269;</span>
-    <input type="text" id="search" placeholder="Dish khojein (jaise: Biryani, Paneer, Pizza, Burger)..." oninput="drawMenu()">
-  </div>
-
-  <div class="tabs" id="tabs">
-    <button class="tab active" onclick="setCat('all', this)">All Dishes</button>
-    <button class="tab" onclick="setCat('starters', this)">Starters & Kebabs</button>
-    <button class="tab" onclick="setCat('main', this)">North Indian / Desi</button>
-    <button class="tab" onclick="setCat('biryani', this)">Biryani & Rice</button>
-    <button class="tab" onclick="setCat('chinese', this)">Chinese & Snacks</button>
-    <button class="tab" onclick="setCat('desserts', this)">Desserts & Beverages</button>
-  </div>
-
-  <div id="menu"></div>
-
-  <section id="cart">
-    <h2 style="margin-top:0">Aapka Order</h2>
-    <div id="list" style="color:var(--muted);margin-bottom:14px">Abhi khali hai. Menu se Add dabao.</div>
-    <select id="mode">
-      <option>Online delivery</option>
-      <option>Table par</option>
-    </select>
-    <input id="name" placeholder="Aapka naam">
-    <input id="where" placeholder="Address ya table number">
-    <select id="pay">
-      <option>Cash / counter par payment</option>
-      <option>UPI (GPay / PhonePe)</option>
-    </select>
-    <button id="send">WhatsApp par order bhejo</button>
-  </section>
-
-  <h2>Contact</h2>
-  <a class="btn" id="wa" target="_blank">Direct WhatsApp karo</a>
-
-  <section id="admin" hidden>
-    <h2 style="margin-top:0">Table QR Banao</h2>
-    <input id="tno" type="number" value="1" min="1">
-    <div id="qr-box">
-      <canvas id="qr-canvas" width="180" height="180"></canvas>
-      <div id="qr-url" style="color:#000;font-size:11px;margin-top:6px;word-break:break-all;"></div>
-    </div>
-    <p style="font-size:13px;color:var(--muted);text-align:center;">Screenshot lo, print karo aur usi table par lagao.</p>
-  </section>
-</main>
-
-<div id="bar">
-  <span style="color:var(--gold-light);font-weight:600" id="total">Cart: ₹0</span>
-  <a class="btn" style="border-radius:30px;padding:8px 20px" href="#cart">Order Dekhein &rarr;</a>
-</div>
-
-<script>
-const WHATSAPP = "917485036610";
-const SHEET_CSV = "";
-
-let M = [
-  ["Paneer Tikka Angara", 219, "starters", "Starters & Kebabs", "Koyle ki aanch par bhuna malai paneer, capsicum aur shahi masalon ke saath.", "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=700&q=80", "4.9"],
-  ["Tandoori Chicken Platter", 299, "starters", "Starters & Kebabs", "Desi masalon aur dahi mein marinated smoky tandoori chicken, mint chutney sahit.", "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=700&q=80", "4.8"],
-  ["Veg Thali", 149, "main", "North Indian / Desi", "Paneer sabzi, dal fry, jeera rice, 4 butter roti, raita, salad aur papad.", "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=700&q=80", "4.7"],
-  ["Special Non-Veg Thali", 249, "main", "North Indian / Desi", "Chicken curry, dal makhani, jeera rice, 4 butter roti, raita aur salad.", "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=700&q=80", "4.9"],
-  ["Shahi Paneer Butter Masala", 229, "main", "North Indian / Desi", "Kaju aur tamatar ki rich creamy gravy mein naram paneer ke tukde.", "https://images.unsplash.com/photo-1631452180775-7c5d27848050?auto=format&fit=crop&w=700&q=80", "4.8"],
-  ["Veg Biryani", 139, "biryani", "Biryani & Rice", "Taazi sabziyon, kesar aur khade masalon se saji shahi dum veg biryani.", "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=700&q=80", "4.6"],
-  ["Paneer Biryani", 179, "biryani", "Biryani & Rice", "Roasted paneer cubes aur long-grain basmati rice ki royal dum biryani, raita sahit.", "https://images.unsplash.com/photo-1642821373181-696a54913e93?auto=format&fit=crop&w=700&q=80", "4.8"],
-  ["Chicken Biryani", 199, "biryani", "Biryani & Rice", "Muzaffarpur ki pasandida Hyderabadi style chicken dum biryani.", "https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=700&q=80", "4.9"],
-  ["Veg Burger", 79, "chinese", "Chinese & Snacks", "Crispy aloo-herb patty, fresh lettuce, tamatar aur creamy mayo ke saath.", "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80", "4.5"],
-  ["Paneer Burger", 109, "chinese", "Chinese & Snacks", "Grilled spicy paneer slab, melted cheese slice aur special tandoori sauce.", "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=80", "4.7"],
-  ["Chicken Burger", 129, "chinese", "Chinese & Snacks", "Juicy crispy chicken fillet, cheese aur smoky peri-peri mayo.", "https://images.unsplash.com/photo-1615297928064-24977384d0da?auto=format&fit=crop&w=700&q=80", "4.8"],
-  ["Margherita Pizza", 149, "chinese", "Chinese & Snacks", "Freshly baked crust par 100% mozzarella cheese aur Italian herbs.", "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=700&q=80", "4.6"],
-  ["Paneer Tikka Pizza", 229, "chinese", "Chinese & Snacks", "Tandoori paneer, pyaaz, capsicum aur extra cheese loading ke saath.", "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80", "4.9"],
-  ["Chicken Pizza", 259, "chinese", "Chinese & Snacks", "Smoky chicken tikka chunks, jalapenos aur rich mozzarella cheese.", "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80", "4.8"],
-  ["Sweet Lassi", 60, "desserts", "Desserts & Beverages", "Gaadhi malai aur kesar-pista se saji thandi Punjabi lassi.", "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=700&q=80", "4.8"],
-  ["Cold Coffee", 90, "desserts", "Desserts & Beverages", "Rich roasted coffee aur chocolate drizzle ke saath creamy cold coffee.", "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80", "4.7"],
-  ["Gulab Jamun", 50, "desserts", "Desserts & Beverages", "Khoya se bane garma-garam gulab jamun elaichi wali chashni mein.", "https://images.unsplash.com/photo-1666190092159-3171cf0fbb12?auto=format&fit=crop&w=700&q=80", "4.9"],
-  ["Rasgulla", 50, "desserts", "Desserts & Beverages", "Naram aur rasbhare safed chhena rasgulle.", "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80", "4.7"]
-];
-
-const $ = id => document.getElementById(id), cart = {};
-let activeCat = "all";
-const sum = () => Object.keys(cart).reduce((s, i) => s + M[i][1] * cart[i], 0);
-
-function setCat(cat, btn) {
-  activeCat = cat;
-  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-  btn.classList.add("active");
-  drawMenu();
+.m-card {
+  background: var(--card-dark);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: 0.25s;
+}
+.m-card:hover { transform: translateY(-5px); border-color: var(--gold); }
+.m-card img { width: 100%; height: 180px; object-fit: cover; }
+.m-body { padding: 15px; }
+.m-title { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+.m-desc { font-size: 12px; color: #9ca3af; margin-bottom: 12px; }
+.m-foot { display: flex; justify-content: space-between; align-items: center; }
+.m-price { font-size: 18px; font-weight: 700; color: var(--gold); }
+.btn-add {
+  background: var(--gold);
+  color: #0b0b0e;
+  border: none;
+  padding: 7px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
 }
 
-function drawMenu() {
-  const q = ($("search").value || "").toLowerCase().trim();
-  $("menu").innerHTML = "";
-  let delay = 0;
-
-  M.forEach((m, i) => {
-    if (activeCat !== "all" && m[2] !== activeCat) return;
-    if (q && !m[0].toLowerCase().includes(q) && !(m[4] || "").toLowerCase().includes(q)) return;
-
-    const isNonVeg = /Chicken|Non/i.test(m[0]);
-    const imgUrl = m[5] || "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=700&q=80";
-    const rating = m[6] || "4.8";
-
-    const card = document.createElement("div");
-    card.className = "card";
-    card.style.animationDelay = (delay * 0.05) + "s";
-    delay++;
-
-    card.innerHTML = `<div class="card-img">
-      <img src="${imgUrl}" alt="${m[0]}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=700&q=80'">
-      <span class="diet-tag">
-        <span class="dot ${isNonVeg ? 'nonveg' : 'veg'}"></span>
-        ${isNonVeg ? 'NON-VEG' : 'PURE VEG'}
-      </span>
-      <span class="rating-badge">&#9733; ${rating}</span>
-    </div>
-    <div class="card-body">
-      <div>
-        <div class="cat-name">${m[3] || m[2]}</div>
-        <div class="dish-name">${m[0]}</div>
-        <div class="dish-desc">${m[4] || 'Taaza masalon aur asli swaad ke saath taiyar.'}</div>
-      </div>
-      <div class="card-foot">
-        <span class="price">₹${m[1]}</span>
-        <button class="btn-add" onclick="addItem(${i})">+ Add</button>
-      </div>
-    </div>`;
-    $("menu").append(card);
-  });
-
-  if (!$("menu").innerHTML) {
-    $("menu").innerHTML = '<p style="color:var(--muted);grid-column:1/-1;text-align:center;padding:30px;">Koi dish nahi mili. Doosra naam search karein.</p>';
-  }
+/* Checkout & Payment Modal */
+.checkout-box {
+  background: var(--card-dark);
+  border: 1px solid var(--gold);
+  border-radius: 18px;
+  padding: 22px;
+  margin-top: 35px;
 }
-
-function showToast(msg) {
-  const t = $("toast");
-  t.textContent = msg;
-  t.classList.add("show");
-  clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
-}
-
-function addItem(i) {
-  cart[i] = (cart[i] || 0) + 1;
-  drawCart();
-  showToast(M[i][0] + " added!");
-  const bar = $("bar");
-  bar.classList.add("bump");
-  setTimeout(() => bar.classList.remove("bump"), 220);
-}
-
-function drawCart() {
-  const keys = Object.keys(cart);
-  if (!keys.length) {
-    $("list").innerHTML = "Abhi khali hai. Menu se Add dabao.";
-    $("total").textContent = "Cart: ₹0";
-    return;
-  }
-  $("list").innerHTML = "";
-  keys.forEach(i => {
-    const r = document.createElement("div");
-    r.className = "cart-item";
-    r.innerHTML = `<div>
-      <strong>${M[i][0]}</strong>
-      <div style="font-size:12px;color:var(--muted)">₹${M[i][1]} &times; ${cart[i]} = ₹${M[i][1] * cart[i]}</div>
-    </div>
-    <div class="qty-box">
-      <button class="qty-btn btn-add" onclick="chgQty(${i}, -1)">&minus;</button>
-      <span>${cart[i]}</span>
-      <button class="qty-btn btn-add" onclick="chgQty(${i}, 1)">+</button>
-    </div>`;
-    $("list").append(r);
-  });
-  $("total").textContent = "Cart: ₹" + sum();
-}
-
-function chgQty(i, d) {
-  cart[i] = (cart[i] || 0) + d;
-  if (cart[i] <= 0) delete cart[i];
-  drawCart();
-}
-
-$("send").onclick = () => {
-  const n = $("name").value.trim(), w = $("where").value.trim();
-  if (!sum() || !n || !w) {
-    $("send").textContent = "Item, naam aur address/table bharo";
-    setTimeout(() => $("send").textContent = "WhatsApp par order bhejo", 2500);
-    return;
-  }
-  const t = [
-    "*Naya Order: Apna Restaurant*",
-    "Icon Plaza ke bagal mein, Muzaffarpur",
-    "--------------------------",
-    $("mode").value + ": " + w,
-    "Naam: " + n,
-    "--------------------------",
-    ...Object.keys(cart).map(i => "- " + M[i][0] + " x" + cart[i] + " (₹" + (M[i][1] * cart[i]) + ")"),
-    "--------------------------",
-    "*Total: ₹" + sum() + "*",
-    "Payment: " + $("pay").value
-  ].join("\n");
-  location.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t);
-};
-
-$("wa").href = "https://wa.me/" + WHATSAPP;
-
-const table = new URLSearchParams(location.search).get("table");
-if (table) {
-  $("mode").value = "Table par";
-  $("where").value = "Table " + table;
-}
-
-function makeQR() {
-  const tno = $("tno").value || 1;
-  const targetUrl = location.origin + location.pathname + "?table=" + tno;
-  $("qr-url").textContent = targetUrl;
-  const c = $("qr-canvas");
-  const ctx = c.getContext("2d");
-  ctx.fillStyle = "#ffffff";
-  ctx.fillRect(0, 0, 180, 180);
-  ctx.fillStyle = "#000000";
-  let seed = 0;
-  for (let i = 0; i < targetUrl.length; i++) seed = (seed * 31 + targetUrl.charCodeAt(i)) >>> 0;
-  const size = 21, cell = 160 / size, off = 10;
-  function finder(x, y) {
-    ctx.fillStyle = "#000"; ctx.fillRect(off + x*cell, off + y*cell, 7*cell, 7*cell);
-    ctx.fillStyle = "#fff"; ctx.fillRect(off + (x+1)*cell, off + (y+1)*cell, 5*cell, 5*cell);
-    ctx.fillStyle = "#000"; ctx.fillRect(off + (x+2)*cell, off + (y+2)*cell, 3*cell, 3*cell);
-  }
-  for (let r = 0; r < size; r++) {
-    for (let col = 0; col < size; col++) {
-      seed = (seed * 1664525 + 1013904223) >>> 0;
-      if ((seed & 1) === 1) {
-        ctx.fillStyle = "#000";
-        ctx.fillRect(off + col*cell, off + r*cell, cell, cell);
-      }
-    }
-  }
-  finder(0, 0); finder(size - 7, 0); finder(0, size - 7);
-}
-
-function admin() {
-  $("admin").hidden = location.hash !== "#admin";
-  if (!$("admin").hidden) {
-    makeQR();
-    $("admin").scrollIntoView();
-  }
-}
-$("tno").oninput = makeQR;
-onhashchange = admin;
-
-drawMenu();
-admin();
-
-if (SHEET_CSV) {
-  fetch(SHEET_CSV).then(r => r.text()).then(t => {
-    const rows = t.trim().split(/\r?\n/).slice(1).map(l => l.split(",").map(x => x.trim()))
-      .map(a => [a[0], Number(a[1]), a[2] || "main", a[3] || a[2] || "Special", a[4] || "", a[5] || "", a[6] || "4.8"])
-      .filter(a => a[0] && a[1] > 0);
-    if (rows.length) {
-      M = rows;
-      for (const i in cart) delete cart[i];
-      drawMenu();
-      drawCart();
-    }
-  }).catch(() => {});
-}
-</script>
-</body>
-</html>
+.cart-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px dashed rgba(255,255,255,0.1); }
+.q-btn { background: #262630; color: var(--gold); border: 1px solid var(--gold); width: 28px; height: 28px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+input, select {
+  width: 100%; padding: 12px; margin: 6px 0 12px; border-radius: 10px;
